@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayview YMCA · Y Summer Camp · STEAM Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="hero">
+    <svg class="sun-svg" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- 8 rays radiating outward from center -->
+      <line x1="50" y1="50" x2="50" y2="6"  stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="50" y2="94" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="6"  y2="50" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="94" y2="50" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="21" y2="21" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="79" y2="79" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="79" y2="21" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="21" y2="79" stroke="#14110f" stroke-width="7" stroke-linecap="round"/>
+      <!-- yellow circle face on top -->
+      <circle cx="50" cy="50" r="28" fill="#f3e36b" stroke="#14110f" stroke-width="4"/>
+    </svg>
+
+    <div class="cloud cloud-a" aria-hidden="true"></div>
+    <div class="cloud cloud-b" aria-hidden="true"></div>
+
+    <div class="hero-branding">
+      <div class="hero-org">Bayview YMCA</div>
+      <div class="hero-program">Y Summer Camp</div>
+      <div class="hero-dash-title">
+        <span class="b-orange">S</span><span class="b-lavender">T</span><span class="b-green">E</span><span class="b-yellow">A</span><span class="b-lavender">M</span>
+        <span class="hero-dash-sub">Dashboard</span>
+      </div>
+    </div>
+    <p class="hero-tagline" id="hero-tagline">Walk-In Ready &middot; Ages 5–11 &middot; Week 1: STEAM Explorers</p>
+
+    <!-- Custom SVG bridge — built to match the app's color palette -->
+    <svg class="hero-bridge-svg" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+
+      <!-- ══════════════════════════════════════════════════════════
+           GOLDEN GATE BRIDGE  —  accurate proportions:
+           • Towers: x=300 (left), x=900 (right), top at y=12
+           • Main span: 600 px, sag ratio 1:9 → midpoint y=78
+           • Back-span cables: anchorage (shore) → tower top (straight)
+           • 16 hanger cables, longest near towers, shortest at center
+           ══════════════════════════════════════════════════════════ -->
+
+      <!-- ── Marin Headlands (north / left shore) ── -->
+      <!-- Characteristic rolling hills profile -->
+      <path d="M0 290 Q30 210 80 195 Q130 180 175 200 Q215 216 248 205 Q272 196 285 228 L285 290 Z" fill="#3aad46"/>
+      <path d="M0 290 Q25 228 75 218 Q130 208 175 222 Q218 234 252 220 Q272 210 282 238 L282 290 Z" fill="#4aba52"/>
+      <path d="M0 290 Q18 242 65 232 Q115 222 165 236 Q205 246 245 232" stroke="#5ec462" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Headlands peak -->
+      <ellipse cx="82" cy="194" rx="52" ry="22" fill="#3aad46"/>
+      <ellipse cx="170" cy="204" rx="42" ry="16" fill="#4aba52"/>
+
+      <!-- ── Presidio / Fort Point side (south / right shore) ── -->
+      <path d="M915 225 Q960 200 1030 208 Q1100 216 1155 202 Q1182 195 1200 200 L1200 290 L915 290 Z" fill="#3aad46"/>
+      <path d="M920 236 Q965 214 1040 222 Q1110 230 1165 214 Q1190 207 1200 212 L1200 290 L920 290 Z" fill="#4aba52"/>
+      <ellipse cx="1095" cy="212" rx="58" ry="16" fill="#4aba52"/>
+      <!-- Fort Point (small masonry fort at base of south tower) -->
+      <rect x="882" y="242" width="50" height="22" fill="#9a8060" rx="2"/>
+      <path d="M878 242 Q907 234 936 242 Z" fill="#b09070"/>
+      <rect x="886" y="236" width="9"  height="8" fill="#c8a878" rx="1"/>
+      <rect x="900" y="236" width="9"  height="8" fill="#c8a878" rx="1"/>
+      <rect x="914" y="236" width="9"  height="8" fill="#c8a878" rx="1"/>
+      <rect x="888" y="250" width="6"  height="8" fill="#7a6040" rx="1"/>
+      <rect x="900" y="250" width="6"  height="8" fill="#7a6040" rx="1"/>
+      <rect x="912" y="250" width="6"  height="8" fill="#7a6040" rx="1"/>
+
+      <!-- ── San Francisco Bay ── -->
+      <rect x="0" y="258" width="1200" height="42" fill="#007878"/>
+      <!-- Wave shimmer -->
+      <path d="M0 265 Q80 260 160 265 Q240 270 320 265 Q400 260 480 265 Q560 270 640 265 Q720 260 800 265 Q880 270 960 265 Q1040 260 1120 265 Q1160 270 1200 265" stroke="#00a0a0" stroke-width="2.5" fill="none" opacity="0.6"/>
+      <path d="M0 276 Q80 271 160 276 Q240 281 320 276 Q400 271 480 276 Q560 281 640 276 Q720 271 800 276 Q880 281 960 276 Q1040 271 1120 276" stroke="#009090" stroke-width="2" fill="none" opacity="0.4"/>
+      <!-- Sparkles -->
+      <circle cx="450" cy="265" r="2.5" fill="white" opacity="0.3"/>
+      <circle cx="660" cy="268" r="2"   fill="white" opacity="0.25"/>
+      <circle cx="840" cy="264" r="2.5" fill="white" opacity="0.3"/>
+      <!-- Small sailboat -->
+      <rect x="186" y="253" width="22" height="4" fill="#5a6e7a" rx="1"/>
+      <path d="M197 253 L197 236 L208 253 Z" fill="white" opacity="0.85"/>
+      <path d="M197 253 L197 240 L186 253 Z" fill="#e8f0f8" opacity="0.7"/>
+
+      <!-- ── Road approaches ── -->
+      <rect x="0"    y="218" width="282" height="15" fill="#5a6e7a" rx="2"/>
+      <rect x="918"  y="218" width="282" height="15" fill="#5a6e7a" rx="2"/>
+      <!-- Lane markings -->
+      <rect x="48"   y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+      <rect x="118"  y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+      <rect x="192"  y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+      <rect x="942"  y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+      <rect x="1014" y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+      <rect x="1086" y="223" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.7"/>
+
+      <!-- ══ BACK-SPAN cables: shore anchorage → tower top (straight diagonal) ══ -->
+      <path d="M42 221 L300 12"  stroke="#901808" stroke-width="3.5" stroke-linecap="round" opacity="0.3"/>
+      <path d="M1158 221 L900 12" stroke="#901808" stroke-width="3.5" stroke-linecap="round" opacity="0.3"/>
+      <path d="M42 218 L300 8"   stroke="#d63828" stroke-width="5"   stroke-linecap="round"/>
+      <path d="M1158 218 L900 8" stroke="#d63828" stroke-width="5"   stroke-linecap="round"/>
+
+      <!-- ══ HANGER cables (main span — longest near towers, shortest at center) ══ -->
+      <!-- Calculated for cable M300 8 Q600 144 900 8, deck y=218 -->
+      <line x1="332" y1="26"  x2="332" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="368" y1="40"  x2="368" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="404" y1="52"  x2="404" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="440" y1="62"  x2="440" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="476" y1="70"  x2="476" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="512" y1="75"  x2="512" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="548" y1="78"  x2="548" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="584" y1="79"  x2="584" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="616" y1="79"  x2="616" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="652" y1="78"  x2="652" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="688" y1="75"  x2="688" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="724" y1="70"  x2="724" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="760" y1="62"  x2="760" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="796" y1="52"  x2="796" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="832" y1="40"  x2="832" y2="220" stroke="#c83020" stroke-width="2"/>
+      <line x1="868" y1="26"  x2="868" y2="220" stroke="#c83020" stroke-width="2"/>
+
+      <!-- ══ MAIN SUSPENSION CABLE (full run — flat catenary, GGB 1:9 ratio) ══ -->
+      <!-- Shadow offset -->
+      <path d="M42 224 L300 16 Q600 152 900 16 L1158 224" stroke="#7a1008" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.3"/>
+      <!-- Cable -->
+      <path d="M42 220 L300 12 Q600 148 900 12 L1158 220" stroke="#d63828" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <!-- ══════════ TOWER 1 — LEFT ══════════
+           Two slender columns with 20 px gap (sky visible through portal).
+           Four horizontal art-deco cross-braces.
+           Columns: left x=276–290, right x=310–324. Center x=300. -->
+
+      <!-- LEFT column -->
+      <rect x="276" y="11" width="14" height="262" fill="#F04A4E" rx="2"/>
+      <rect x="278" y="11" width="9"  height="262" fill="#e03040" rx="1" opacity="0.28"/>
+      <!-- RIGHT column -->
+      <rect x="310" y="11" width="14" height="262" fill="#F04A4E" rx="2"/>
+      <rect x="312" y="11" width="9"  height="262" fill="#e03040" rx="1" opacity="0.28"/>
+
+      <!-- Portal cross-brace 1 — high (near top) -->
+      <rect x="274" y="55"  width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="276" y="56"  width="58" height="6"  fill="#d02828" rx="1"/>
+      <!-- Portal cross-brace 2 -->
+      <rect x="274" y="108" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="276" y="109" width="58" height="6"  fill="#d02828" rx="1"/>
+      <!-- Portal cross-brace 3 -->
+      <rect x="274" y="158" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="276" y="159" width="58" height="6"  fill="#d02828" rx="1"/>
+      <!-- Portal cross-brace 4 — just above deck -->
+      <rect x="274" y="200" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="276" y="201" width="58" height="6"  fill="#d02828" rx="1"/>
+
+      <!-- Tower pylon base (sits in/on water) -->
+      <rect x="269" y="262" width="72" height="14" fill="#d02828" rx="3"/>
+      <rect x="263" y="272" width="84" height="10" fill="#be2020" rx="3"/>
+
+      <!-- Art deco stepped tower cap (3 tiers) -->
+      <rect x="273" y="5"  width="64" height="10" fill="#e02828" rx="3"/>
+      <rect x="280" y="0"  width="50" height="8"  fill="#F04A4E" rx="3"/>
+      <!-- Cable saddles on each column top -->
+      <rect x="278" y="8"  width="10" height="6"  fill="#b82020" rx="2"/>
+      <rect x="312" y="8"  width="10" height="6"  fill="#b82020" rx="2"/>
+
+      <!-- ══════════ TOWER 2 — RIGHT (exact mirror) ══════════
+           Columns: left x=876–890, right x=910–924. Center x=900. -->
+
+      <!-- LEFT column -->
+      <rect x="876" y="11" width="14" height="262" fill="#F04A4E" rx="2"/>
+      <rect x="878" y="11" width="9"  height="262" fill="#e03040" rx="1" opacity="0.28"/>
+      <!-- RIGHT column -->
+      <rect x="910" y="11" width="14" height="262" fill="#F04A4E" rx="2"/>
+      <rect x="912" y="11" width="9"  height="262" fill="#e03040" rx="1" opacity="0.28"/>
+
+      <rect x="864" y="55"  width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="866" y="56"  width="58" height="6"  fill="#d02828" rx="1"/>
+      <rect x="864" y="108" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="866" y="109" width="58" height="6"  fill="#d02828" rx="1"/>
+      <rect x="864" y="158" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="866" y="159" width="58" height="6"  fill="#d02828" rx="1"/>
+      <rect x="864" y="200" width="62" height="10" fill="#F04A4E" rx="2"/>
+      <rect x="866" y="201" width="58" height="6"  fill="#d02828" rx="1"/>
+
+      <rect x="859" y="262" width="72" height="14" fill="#d02828" rx="3"/>
+      <rect x="853" y="272" width="84" height="10" fill="#be2020" rx="3"/>
+
+      <rect x="863" y="5"  width="64" height="10" fill="#e02828" rx="3"/>
+      <rect x="870" y="0"  width="50" height="8"  fill="#F04A4E" rx="3"/>
+      <rect x="878" y="8"  width="10" height="6"  fill="#b82020" rx="2"/>
+      <rect x="912" y="8"  width="10" height="6"  fill="#b82020" rx="2"/>
+
+      <!-- ══ BRIDGE DECK + stiffening truss ══ -->
+      <!-- Stiffening truss depth (structural girder below deck) -->
+      <rect x="272" y="230" width="656" height="9" fill="#38505e" rx="2"/>
+      <!-- Main deck slab -->
+      <rect x="272" y="216" width="656" height="16" fill="#4a6274" rx="3"/>
+      <rect x="272" y="216" width="656" height="8"  fill="#5d788a" rx="3"/>
+      <!-- Center divider -->
+      <rect x="596" y="218" width="8" height="12" fill="#364d5a"/>
+      <!-- Lane markings left span -->
+      <rect x="344" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+      <rect x="420" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+      <rect x="500" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+      <!-- Lane markings right span -->
+      <rect x="650" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+      <rect x="730" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+      <rect x="808" y="221" width="26" height="3" fill="#f3e36b" rx="1" opacity="0.8"/>
+
+      <!-- ── Seagulls ── -->
+      <path d="M152 52 Q162 46 172 52 Q182 46 192 52" stroke="#8ab4d8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M126 74 Q133 69 140 74 Q147 69 154 74"  stroke="#8ab4d8" stroke-width="2"   fill="none" stroke-linecap="round" opacity="0.55"/>
+      <path d="M1010 56 Q1020 50 1030 56 Q1040 50 1050 56" stroke="#8ab4d8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M1055 78 Q1062 73 1069 78 Q1076 73 1083 78" stroke="#8ab4d8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+  </header>
+
+  <nav class="week-toggle" role="tablist" aria-label="Camp week">
+    <button class="week-btn is-active" role="tab" data-week="week1" aria-selected="true">
+      <span class="week-num">WEEK 1</span>
+      <span class="week-name">STEAM Explorers</span>
+    </button>
+    <button class="week-btn" role="tab" data-week="week2" aria-selected="false">
+      <span class="week-num">WEEK 2</span>
+      <span class="week-name">Creative STEAM</span>
+    </button>
+    <button class="week-btn" role="tab" data-week="week3" aria-selected="false">
+      <span class="week-num">WEEK 3</span>
+      <span class="week-name">Sports Around the World</span>
+    </button>
+    <button class="week-btn" role="tab" data-week="week4" aria-selected="false">
+      <span class="week-num">WEEK 4</span>
+      <span class="week-name">Little Chefs, Big Flavors</span>
+    </button>
+  </nav>
+
+  <!-- No-Program Days Notice -->
+  <div class="no-program-banner" role="alert" aria-label="No Program Days">
+    <span class="no-program-icon">🚫</span>
+    <div class="no-program-text">
+      <strong>No Program Days:</strong>
+      <span>June 19 (Juneteenth) &nbsp;·&nbsp; July 3 (July 4th Holiday)</span>
+    </div>
+  </div>
+
+  <!-- Divider + Day Tabs — wrapped for flex centering -->
+  <div class="day-tabs-section">
+    <div class="nav-divider">
+      <span class="nav-divider-label">📅 Select Your Day</span>
+    </div>
+
+    <nav class="day-tabs" role="tablist" aria-label="Day of the week">
+      <button class="day-tab is-active" role="tab" data-day="mon" aria-selected="true">
+        <span class="tab-day">MON</span>
+        <span class="tab-sub">Library Day</span>
+      </button>
+      <button class="day-tab" role="tab" data-day="tue" aria-selected="false">
+        <span class="tab-day">TUE</span>
+        <span class="tab-sub">Craft Corner</span>
+      </button>
+      <button class="day-tab" role="tab" data-day="wed" aria-selected="false">
+        <span class="tab-day">WED</span>
+        <span class="tab-sub">Park Day</span>
+      </button>
+      <button class="day-tab" role="tab" data-day="thu" aria-selected="false">
+        <span class="tab-day">THU</span>
+        <span class="tab-sub">Craft Corner</span>
+      </button>
+      <button class="day-tab" role="tab" data-day="fri" aria-selected="false">
+        <span class="tab-day">FRI</span>
+        <span class="tab-sub">Field Trips</span>
+      </button>
+      <button class="day-tab day-tab--log" role="tab" data-day="log" aria-selected="false">
+        <span class="tab-day">📋 LOG</span>
+        <span class="tab-sub">Logistics</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== DAY VIEW — accordion blocks render here ===== -->
+  <main id="day-view" class="day-view" aria-live="polite"><!-- segments injected here --></main>
+
+  <!-- ===== DAILY SCHEDULE PANEL (reference table — below blocks) ===== -->
+  <section class="sched-panel" id="sched-panel" aria-label="Full daily schedule">
+    <button class="sched-toggle" id="sched-toggle" aria-expanded="false" aria-controls="sched-table-wrap" type="button">
+      <span class="sched-toggle-icon">📅</span>
+      <span class="sched-toggle-label">View Full Day Schedule</span>
+      <span class="sched-toggle-arrow">▾</span>
+    </button>
+
+    <div class="sched-table-wrap" id="sched-table-wrap" hidden>
+      <div class="sched-scroll">
+        <table class="sched-table" role="grid" aria-label="Monday through Friday daily schedule">
+          <thead>
+            <tr>
+              <th class="sched-th sched-th--time" scope="col">Time</th>
+              <th class="sched-th" scope="col">Monday</th>
+              <th class="sched-th" scope="col">Tuesday</th>
+              <th class="sched-th" scope="col">Wednesday</th>
+              <th class="sched-th" scope="col">Thursday</th>
+              <th class="sched-th" scope="col">Friday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Staff / Arrival -->
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">8:00–8:30 AM</td>
+              <td class="sched-cell" colspan="5">Staff Arrival &amp; Breakfast Set Up</td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">8:30–9:00 AM</td>
+              <td class="sched-cell" colspan="5">Camper Arrival &amp; Check In</td>
+            </tr>
+            <!-- Morning block -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">9:00–9:30 AM</td>
+              <td class="sched-cell sched-yellow" colspan="5">🍳 Breakfast + Morning Activity Stations</td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">9:30–9:45 AM</td>
+              <td class="sched-cell" colspan="4">Bathroom Break + Transition</td>
+              <td class="sched-cell sched-coral">🚌 Bathroom Break + Depart</td>
+            </tr>
+            <!-- PBL block -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">9:45–10:30 AM</td>
+              <td class="sched-cell sched-green" colspan="4">🔬 STEAM PBL<br><span class="sched-note">Whatchamacallit (Wk 1) · STEAM Design Challenge (Wks 2–4)</span></td>
+              <td class="sched-cell sched-coral-soft" rowspan="6">
+                <div class="sched-fieldtrip">
+                  <span class="sched-fieldtrip-icon">🚌</span>
+                  <strong>Field Trip</strong>
+                  <span class="sched-fieldtrip-sub">Out of facility</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">10:30–10:45 AM</td>
+              <td class="sched-cell" colspan="4">Snack + Bathroom Break</td>
+            </tr>
+            <!-- Idea Lab -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">10:45–11:50 AM</td>
+              <td class="sched-cell sched-yellow" colspan="4">🧠 Idea Lab</td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">11:50 AM–12:30 PM</td>
+              <td class="sched-cell" colspan="4">🥗 Lunch</td>
+            </tr>
+            <!-- Community Builder + PE -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">12:30–1:15 PM</td>
+              <td class="sched-cell sched-teal" colspan="4">🤝 Community Builder + PE</td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">1:15–1:30 PM</td>
+              <td class="sched-cell" colspan="4">Bathroom Break + Transition</td>
+            </tr>
+            <!-- Afternoon block — splits by day -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">1:30–2:30 PM</td>
+              <td class="sched-cell sched-yellow">📚 Portola Library</td>
+              <td class="sched-cell sched-yellow">✂️ Craft Corner<br><span class="sched-note">Scrapbooks / Scavenger Hunt</span></td>
+              <td class="sched-cell sched-yellow">🌳 Palega Park</td>
+              <td class="sched-cell sched-yellow">✂️ Craft Corner<br><span class="sched-note">Scrapbooks / Scavenger Hunt</span></td>
+              <td class="sched-cell sched-coral-soft">🚌 Return from Field Trip</td>
+            </tr>
+            <!-- 2:30–3:45 merged blocks for Mon/Wed; rotation rows for Tue/Thu -->
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">2:30–2:45 PM</td>
+              <td class="sched-cell sched-yellow" rowspan="2" style="vertical-align:middle;">
+                📚 <strong>Reading &amp; STEAM</strong><br>
+                <span class="sched-note">2:30–3:45 PM · Library Enrichment</span>
+              </td>
+              <td class="sched-cell sched-yellow">🔄 Bathroom Break + Rotate</td>
+              <td class="sched-cell sched-yellow" rowspan="2" style="vertical-align:middle;">
+                🌳 <strong>Outdoor Field Games</strong><br>
+                <span class="sched-note">2:30–3:45 PM · Park Enrichment</span>
+              </td>
+              <td class="sched-cell sched-yellow">🔄 Bathroom Break + Rotate</td>
+              <td class="sched-cell sched-yellow">🎉 Trip Debrief + Reflection</td>
+            </tr>
+            <tr class="sched-row sched-row--activity">
+              <td class="sched-time">2:45–3:45 PM</td>
+              <td class="sched-cell sched-yellow">
+                <span class="sched-rotation-badge">Group 2</span>
+                ✂️ Craft Corner<br>
+                <span class="sched-note">Scrapbooks · Scavenger Hunt · Math</span>
+              </td>
+              <td class="sched-cell sched-yellow">
+                <span class="sched-rotation-badge">Group 2</span>
+                ✂️ Craft Corner<br>
+                <span class="sched-note">Scrapbooks · Scavenger Hunt · Math</span>
+              </td>
+              <td class="sched-cell sched-yellow">🎮 Free Choice<br><span class="sched-note">Camp Wind-Down</span></td>
+            </tr>
+            <!-- End of day -->
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">3:45–4:00 PM</td>
+              <td class="sched-cell" colspan="5">⭕ Closing Circle</td>
+            </tr>
+            <tr class="sched-row sched-row--logistics">
+              <td class="sched-time">4:00–5:30 PM</td>
+              <td class="sched-cell" colspan="5">🎒 Free Play / Pick Up &amp; Clean Up</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Legend -->
+      <div class="sched-legend" aria-label="Schedule color legend">
+        <span class="sched-legend-item">
+          <span class="sched-swatch sched-yellow"></span> Activity Block
+        </span>
+        <span class="sched-legend-item">
+          <span class="sched-swatch sched-green"></span> PBL / Science
+        </span>
+        <span class="sched-legend-item">
+          <span class="sched-swatch sched-teal"></span> PE / Community Builder
+        </span>
+        <span class="sched-legend-item">
+          <span class="sched-swatch sched-coral"></span> Field Trip
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="reset-row">
+      <button id="reset-day" class="reset-btn" type="button">↺ Reset Today's Checkboxes</button>
+      <span class="save-note">All checkboxes save automatically on this device</span>
+    </div>
+    <p class="brand-line">Made for Y Camp Specialists &amp; Program Leaders &middot; Be Safe &middot; Respectful &middot; Try Our Best &middot; Clean Up As A Team</p>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
